@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: lab6-platform
+  namespace: argocd
+spec:
+  sourceRepos:
+    - https://github.com/Asuvath-Searce/asuvath-gitops-config.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: "*"
+  clusterResourceWhitelist:
+    - group: constraints.gatekeeper.sh
+      kind: "*"

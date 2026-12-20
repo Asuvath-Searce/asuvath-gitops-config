@@ -24,7 +24,7 @@ metadata:
     argocd.argoproj.io/sync-wave: "1"
 spec:
   policyName: deny-privileged-containers
-  validationActions: ["Warn", "Audit"]
+  validationActions: ["Deny"]
   matchResources:
     namespaceSelector:
       matchLabels:
